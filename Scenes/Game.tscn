@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://q2istow844vn"]
+
+[ext_resource type="Script" uid="uid://cxrbpfobp1mn1" path="res://Scripts/PlayerMovement.gd" id="1_gl6un"]
+[ext_resource type="Texture2D" uid="uid://b6c5eckovne36" path="res://Sprites/icon.svg" id="2_j5yw3"]
+[ext_resource type="Script" uid="uid://sou711n7mjol" path="res://Scripts/CrosshairScript.gd" id="3_j5yw3"]
+[ext_resource type="Script" uid="uid://cfyy8centgjac" path="res://Scenes/GunScript.gd" id="4_kldst"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i1jyb"]
+size = Vector2(120, 120)
+
+[node name="Game" type="Node2D" unique_id=1990317457]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=147057253]
+script = ExtResource("1_gl6un")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1392293104]
+texture = ExtResource("2_j5yw3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=449803100]
+visible = false
+shape = SubResource("RectangleShape2D_i1jyb")
+
+[node name="Gun" type="CharacterBody2D" parent="Player" unique_id=1273188316]
+script = ExtResource("4_kldst")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Gun" unique_id=737392147]
+position = Vector2(116.000015, 3.8146973e-06)
+scale = Vector2(0.4921875, 0.4921875)
+texture = ExtResource("2_j5yw3")
+
+[node name="Crosshair" type="CharacterBody2D" parent="." unique_id=1417672703]
+script = ExtResource("3_j5yw3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Crosshair" unique_id=1240957044]
+scale = Vector2(0.578125, 0.578125)
+texture = ExtResource("2_j5yw3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=582915909]
+zoom = Vector2(0.68, 0.68)
